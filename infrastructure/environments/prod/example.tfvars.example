@@ -1,0 +1,74 @@
+# Example Terraform Variables for Production Environment
+# Copy this file to terraform.tfvars and update with your values
+
+# AWS Configuration
+region = "us-east-1"
+project_name = "lms"
+environment = "prod"
+
+# Networking - Use different CIDR blocks from dev
+vpc_cidr = "10.1.0.0/16"
+public_subnet_cidrs = ["10.1.1.0/24", "10.1.2.0/24", "10.1.3.0/24"]
+private_subnet_cidrs = ["10.1.10.0/24", "10.1.20.0/24", "10.1.30.0/24"]
+use_nat_gateway = true
+
+# Database Configuration - Larger for production
+db_instance_class = "db.t3.large"
+db_engine_version = "15.4"
+db_allocated_storage = 500
+db_max_allocated_storage = 5000
+
+# Compute Configuration - More capacity for production
+cpu = 2048
+memory = 4096
+min_capacity = 2
+max_capacity = 20
+desired_capacity = 4
+enable_auto_scaling = true
+
+target_cpu_utilization = 70
+target_memory_utilization = 80
+
+# Security - Full security in production
+enable_waf = true
+enable_encryption = true
+
+# Domain
+domain_name = "lms.example.com"
+domain_zone_id = "Z1234567890ABC"  # Update with your Route53 zone ID
+
+# Admin allowed IPs (optional)
+admin_allowed_ips = [
+  "203.0.113.0/24"  # Replace with your office/home IP range
+]
+
+# Monitoring
+alert_email_recipients = [
+  "ops-team@example.com",
+  "oncall@example.com"
+]
+
+# Container Configuration
+container_image = "your-registry/lms-app"
+container_tag = "latest"
+
+# Task Environment Variables
+task_environment = [
+  {
+    name  = "ENVIRONMENT"
+    value = "production"
+  },
+  {
+    name  = "LOG_LEVEL"
+    value = "info"
+  }
+]
+
+# Task Secrets (from AWS Secrets Manager)
+task_secrets = [
+  {
+    name      = "DB_PASSWORD"
+    valueFrom = "arn:aws:secretsmanager:us-east-1:123456789012:secret:lms-prod-db-credentials"
+  }
+]
+

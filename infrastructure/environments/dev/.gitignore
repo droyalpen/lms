@@ -1,0 +1,17 @@
+# Ignore Terraform files
+terraform.tfstate
+terraform.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfvars
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ignore environment-specific files
+.env
+.env.local
+
